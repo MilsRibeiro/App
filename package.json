@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@capacitor/android": "^8.1.0",
+    "@capacitor/camera": "^8.0.1",
+    "@capacitor/preferences": "^8.0.1",
+    "capacitor-native-biometric": "^4.2.2"
+  }
+}

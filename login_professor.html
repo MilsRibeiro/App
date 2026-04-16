@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/migration.js"></script>
+  
+  <title>Login - Professor</title>
+  
+  <!-- PWA -->
+  <link rel="manifest" href="/manifestProf.json">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Mils Professor">
+
+  <!-- Ícones -->
+  <link rel="icon" type="image/png" href="https://img.pikbest.com/origin/09/25/33/61apIkbEsTXx2.png!sw800">
+  <link rel="shortcut icon" type="image/png" href="https://img.pikbest.com/origin/09/25/33/61apIkbEsTXx2.png!sw800">
+  <link rel="apple-touch-icon" href="/assets/icone-180.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/assets/icone-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="/assets/icone-512.png">
+
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../../assets/academia.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 450px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(57, 255, 20, 0.3);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .logo h1 {
+      color: #39ff14;
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .logo p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid rgba(57, 255, 20, 0.3);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .form-group input::placeholder {
+      color: #666;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #39ff14;
+      background: rgba(57, 255, 20, 0.1);
+      box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, #39ff14, #0b7285);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(57, 255, 20, 0.4);
+    }
+
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    .btn-login:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      color: #39ff14;
+      font-size: 14px;
+      margin-top: 15px;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(57, 255, 20, 0.3);
+      border-top-color: #39ff14;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .error-message {
+      display: none;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #ef4444;
+      color: #ff6b6b;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .success-message {
+      display: none;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #10b981;
+      color: #6ee7b7;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #666;
+      font-size: 12px;
+    }
+
+    .footer a {
+      color: #39ff14;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .login-container {
+        padding: 30px 20px;
+        border-radius: 12px;
+      }
+
+      .logo h1 {
+        font-size: 24px;
+      }
+    }
+
+    .float-btn {
+      position:fixed;
+      bottom:20px;
+      width:90px;
+      height:90px;
+      border-radius:50%;
+      border:none;
+      background:#333;
+      color:#fff;
+      cursor:pointer;
+      font-weight:700;
+      font-size:12px;
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:0px;
+    }
+
+    #installButton { left:20px;}
+    #shareButton { right:20px; }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="logo">
+      <h1>👨‍🏫 Professor</h1>
+      <p>Acesso ao Dashboard do Professor</p>
+    </div>
+
+    <div class="error-message" id="errorMsg"></div>
+    <div class="success-message" id="successMsg"></div>
+
+    <form id="loginForm" onsubmit="fazerLogin(event)">
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">📧 Email do Professor</label>
+        <input type="email" id="email" name="email" placeholder="professor@email.com" required>
+      </div>
+
+      <!-- Senha -->
+      <div class="form-group">
+        <label for="senha">🔐 Senha</label>
+        <input type="password" id="senha" name="senha" placeholder="Sua senha" required>
+      </div>
+
+      <!-- Botão Login -->
+      <button type="submit" class="btn-login" id="btnLogin">Entrar</button>
+
+      <div class="loading" id="loading">
+        <span class="spinner"></span>
+        <span>Conectando...</span>
+      </div>
+    </form>
+
+    <div class="footer">
+      <p>© 2025 Mils Saúde - Professor</p>
+      <p style="margin-top: 10px; color: #555;">Acesso seguro via aplicativo</p>
+    </div>
+  </div>
+
+  <button id="installButton" class="float-btn">
+    <img src="/assets/icone.png" alt="Instalar" style="width:60px;height:60px;margin-bottom:2px;"><br>
+    Instalar
+  </button>
+
+
+  <!-- Modal iOS -->
+<div id="iosInstallModal"
+     style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);
+     align-items:center;justify-content:center;">
+  <div style="background:#fff;padding:20px;border-radius:12px;text-align:center;">
+    <p>No iPhone:<br>
+      toque em ⤴️ no Safari e escolha<br>
+      <b>Adicionar à Tela de Início</b>
+    </p>
+    <button onclick="document.getElementById('iosInstallModal').style.display='none'">
+      Fechar
+    </button>
+  </div>
+</div>
+
+  <script>
+    // Configuração de API
+    const API_BASE = 'https://back-supabase-sigma.vercel.app';
+
+    /* ===============================
+   PWA INSTALL
+================================ */
+    let deferredPrompt;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installButton').style.display = 'block';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      document.getElementById('installButton').style.display = 'none';
+      deferredPrompt = null;
+      console.log('PWA instalada com sucesso!');
+    });
+
+    document.getElementById('installButton').addEventListener('click', () => {
+      if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        document.getElementById('iosInstallModal').style.display = 'flex';
+        return;
+      }
+      if (!deferredPrompt) {
+        alert('Instalação não disponível');
+        return;
+      }
+      deferredPrompt.prompt();
+      deferredPrompt = null;
+    });
+
+    // Registrar Service Worker após instalação
+    window.addEventListener('appinstalled', async () => {
+      console.log('📱 PWA Professor instalada! Registrando Service Worker...');
+      if ('serviceWorker' in navigator) {
+        try {
+          const registration = await navigator.serviceWorker.register('/sw-professor.js', {
+            scope: '/pages/professor/'
+          });
+          console.log('✅ SW Professor registrado:', registration.scope);
+        } catch(err) {
+          console.error('❌ Erro ao registrar SW:', err);
+        }
+      }
+    });
+
+/* ===============================*/
+
+    function mostrarErro(mensagem) {
+      const errorMsg = document.getElementById('errorMsg');
+      errorMsg.textContent = '❌ ' + mensagem;
+      errorMsg.style.display = 'block';
+      setTimeout(() => {
+        errorMsg.style.display = 'none';
+      }, 5000);
+    }
+
+    function mostrarSucesso(mensagem) {
+      const successMsg = document.getElementById('successMsg');
+      successMsg.textContent = '✅ ' + mensagem;
+      successMsg.style.display = 'block';
+    }
+
+    async function fazerLogin(event) {
+      event.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const senha = document.getElementById('senha').value.trim();
+      const btnLogin = document.getElementById('btnLogin');
+      const loading = document.getElementById('loading');
+
+      if (!email || !senha) {
+        mostrarErro('Preencha email e senha');
+        return;
+      }
+
+      // Mostrar loading
+      btnLogin.disabled = true;
+      loading.style.display = 'block';
+
+      try {
+        // Chamada para o backend
+        const response = await fetch(`${API_BASE}/login`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            email: email,
+            senha: senha,
+            origem: 'professor'
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          // Login bem-sucedido
+          console.log('✅ Login realizado com sucesso!');
+          console.log('Response OK, data:', data);
+          mostrarSucesso('Login realizado com sucesso!');
+          
+          // Limpar dados de OUTROS usuários para evitar conflitos
+          console.log('Limpando dados de ALUNO_ e ADMIN_...');
+          ['ALUNO_', 'ADMIN_'].forEach(prefix => {
+            ['AUTH_TOKEN', 'USER_EMAIL', 'USER_TYPE', 'CURRENT_USER', 'NOME'].forEach(key => {
+              localStorage.removeItem(prefix + key);
+              sessionStorage.removeItem(prefix + key);
+            });
+          });
+          
+          // Gerar token a partir do ID do usuário se não tiver token no response
+          const token = data.token || data.access_token || btoa(data.id + ':' + email + ':' + Date.now());
+          
+          console.log('🔐 Token gerado:', token);
+          console.log('📧 Email:', email);
+          console.log('👤 Nome:', data.nome);
+          console.log('🆔 ID:', data.id);
+          
+          // Estrutura de dados para enviar ao host
+          const dataToSend = {
+            PROF_AUTH_TOKEN: token,
+            PROF_USER_EMAIL: email,
+            PROF_USER_TYPE: 'professor',
+            PROF_CURRENT_USER: email,
+            PROF_NOME: data.nome || email.split('@')[0],
+            PROF_USER_ID: data.id,
+            TIPO_USUARIO: 'professor'  // Para o host saber qual dashboard carregar
+          };
+
+          // Salvar dados no localStorage com prefixo PROF_ para evitar conflitos com outras PWAs
+          try {
+            localStorage.setItem('PROF_AUTH_TOKEN', token);
+            console.log('✓ PROF_AUTH_TOKEN salvo');
+            
+            localStorage.setItem('PROF_USER_EMAIL', email);
+            console.log('✓ PROF_USER_EMAIL salvo');
+            
+            localStorage.setItem('PROF_USER_TYPE', 'professor');
+            console.log('✓ PROF_USER_TYPE salvo');
+            
+            localStorage.setItem('PROF_CURRENT_USER', email);
+            console.log('✓ PROF_CURRENT_USER salvo');
+            
+            localStorage.setItem('PROF_NOME', data.nome || email.split('@')[0]);
+            console.log('✓ PROF_NOME salvo');
+            
+            localStorage.setItem('PROF_USER_ID', data.id);
+            console.log('✓ PROF_USER_ID salvo');
+            
+            localStorage.setItem('TIPO_USUARIO', 'professor');
+            console.log('✓ TIPO_USUARIO salvo');
+            console.log('localStorage com PROF_:', {
+              'PROF_AUTH_TOKEN': localStorage.getItem('PROF_AUTH_TOKEN')?.substring(0, 20) + '...',
+              'PROF_USER_EMAIL': localStorage.getItem('PROF_USER_EMAIL'),
+              'PROF_USER_TYPE': localStorage.getItem('PROF_USER_TYPE'),
+              'PROF_NOME': localStorage.getItem('PROF_NOME')
+            });
+          } catch(err) {
+            console.error('❌ Erro ao salvar dados:', err);
+            mostrarErro('Erro ao salvar dados: ' + err.message);
+            return;
+          }
+
+          // METHOD 1: Post message ao parent (pode ser bloqueado por sandbox/CORS)
+          console.log('📤 [Method 1] Enviando dados via postMessage...');
+          try {
+            Object.entries(dataToSend).forEach(([key, value]) => {
+              window.parent.postMessage({
+                type: 'setPreference',
+                key: key,
+                value: value
+              }, '*');
+            });
+            console.log('✅ postMessage enviado para o host');
+          } catch(err) {
+            console.warn('⚠️ Erro ao enviar postMessage:', err);
+          }
+
+          // METHOD 2: window.name JSON (cross-origin bridge - PRIMÁRIO)
+          console.log('📤 [Method 2] Enviando dados via window.name (cross-origin)...');
+          try {
+            window.name = JSON.stringify(dataToSend);
+            console.log('✅ window.name definido com dados (persistirá via poller do host)');
+          } catch(err) {
+            console.error('❌ Erro ao escrever window.name:', err);
+          }
+
+          console.log('⏱️ Redirecionando para dashboard em 800ms...');
+          setTimeout(() => {
+            // Executar limpeza de SWs antes de redirecionar
+            const script = document.createElement('script');
+            script.src = '/sw-cleanup.js';
+            document.head.appendChild(script);
+            
+            console.log('🔄 Redirecionando para dashboard.html');
+            setTimeout(() => {
+              window.location.href = 'dashboard.html';
+            }, 200);
+          }, 800);
+        } else {
+          // Erro no login
+          mostrarErro(data.error || 'Credenciais inválidas');
+        }
+      } catch (error) {
+        console.error('Erro ao conectar:', error);
+        mostrarErro('Erro ao conectar ao servidor. Verifique sua conexão.');
+      } finally {
+        // Ocultar loading
+        btnLogin.disabled = false;
+        loading.style.display = 'none';
+      }
+    }
+
+    // Permitir submit com Enter
+    document.getElementById('loginForm').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        fazerLogin(e);
+      }
+    });
+
+    // Limpar mensagens ao digitar
+    document.getElementById('email').addEventListener('input', () => {
+      document.getElementById('errorMsg').style.display = 'none';
+    });
+    document.getElementById('senha').addEventListener('input', () => {
+      document.getElementById('errorMsg').style.display = 'none';
+    });
+  </script>
+</body>
+</html>

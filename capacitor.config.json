@@ -1,0 +1,14 @@
+{
+  "appId": "com.mils.aluno",
+  "appName": "Milsaude",
+  "webDir": "www",
+  "server": {
+    "allowNavigation": [
+      "https://milsaude.vercel.app",
+      "https://*"
+    ]
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

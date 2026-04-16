@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificando login...</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: #fff;
+    }
+    .loading {
+      text-align: center;
+    }
+    .spinner {
+      border: 4px solid #444;
+      border-top: 4px solid #00ff00;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading">
+    <div class="spinner"></div>
+    <p>Verificando login...</p>
+  </div>
+
+  <script>
+    console.log('[🔐 CHECK-LOGIN] Iniciando verificação de login');
+    
+    // Aguardar um pouco para garantir que localStorage está pronto
+    setTimeout(() => {
+      const emailAluno = localStorage.getItem('ALUNO_USER_EMAIL');
+      const tokenAluno = localStorage.getItem('ALUNO_AUTH_TOKEN');
+      
+      const emailProfessor = localStorage.getItem('PROFESSOR_USER_EMAIL');
+      const tokenProfessor = localStorage.getItem('PROFESSOR_AUTH_TOKEN');
+      
+      console.log('[🔐 CHECK-LOGIN] Verificação de dados:', {
+        emailAluno: emailAluno ? '✅ ' + emailAluno : '❌',
+        tokenAluno: tokenAluno ? '✅' : '❌',
+        emailProfessor: emailProfessor ? '✅ ' + emailProfessor : '❌',
+        tokenProfessor: tokenProfessor ? '✅' : '❌'
+      });
+      
+      // Detectar qual tipo de usuário está logado
+      if (emailAluno && tokenAluno) {
+        console.log('[✅ CHECK-LOGIN] Aluno logado! Redirecionando para dashboard...');
+        window.location.href = '/pages/aluno/dashboard.html';
+      } else if (emailProfessor && tokenProfessor) {
+        console.log('[✅ CHECK-LOGIN] Professor logado! Redirecionando para dashboard...');
+        window.location.href = '/pages/professor/dashboard.html';
+      } else {
+        console.log('[⚠️ CHECK-LOGIN] Nenhum usuário logado. Detectando flavor...');
+        
+        // Detectar qual flavor é (baseado no URL ou padrão)
+        if (window.location.href.includes('professor')) {
+          console.log('[🔄 CHECK-LOGIN] Redirecionando para login professor...');
+          window.location.href = '/pages/professor/login.html';
+        } else {
+          console.log('[🔄 CHECK-LOGIN] Redirecionando para login aluno...');
+          window.location.href = '/pages/aluno/login.html';
+        }
+      }
+    }, 500);
+  </script>
+</body>
+</html>
